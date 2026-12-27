@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>תשובה לתשבץ</title>
+<!-- Home Screen picture, kept inside the page -->
+<link rel="apple-touch-icon" sizes="180x180" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAIAAACyr5FlAAACdElEQVR4Xu3YUWrqUBSGUU8SA+J0xGdn4qB8ypychlMQ7TU5lyrclkIv/FBLrWu9+aAmm+13guVwOMyeWK21aZrT6TQMw263Ox6PpZRa6xOP5E1jCnzGcmA5yCkHykFOOVAOcsqBcpBTDpSDnHKgHOSUA+UgpxwoBznlQDnIKQfKQU45UA5yyoFykFMOlIOccqAc5JQD5SCnHCgHOeVAOcgpB8pBTjlQDnLKgXKQUw6Ug5xyoBzklAPlIKccKAc55UA5yCkHykFOOVAOcsqBcpBTDpSDnHKgHOSUA+UgpxwoBznlQDnIKQfKQU45UA5yyoFykFMOlIOccqAc5JQD5SCnHCgHOeVAOcgpB8pBrqu15u/6PerV77mfL9U1zbOfLKWU2xBsyQfdy8vLl27b4ymlnM/ncRxLKbPZ68vHu4f76IZhuM8nP4bbKozjuN/vL5fLbDabpukxLv3+ynK5vP+3/Fz/OvHnqu/7+Xz+cy/3GxUJfW+xWGw2m9VqZSw3nUHcnjOmaer7fr1eb7fbtm09nL4uhym817btfD7vOmO5Lsc3nmKPodY6TZPfTCnFcnxUa3XU3jz7P2D8h+XgU5YDy0FOOVAOcsqBcpBTDpSDnHKgHOSUA+UgpxwoBznlQDnIKQfKQU45UA5yyoFykFMOlIOccqAc5JQD5SCnHCgHOeVAOcgpB8pBTjlQDnLKgXKQUw6Ug5xyoBzklAPlIKccKAc55UA5yCkHykFOOVAOcsqBcpBTDpSDnHKgHOSUA+UgpxwoBznlQDnIKQfKQU45UA5yyoFykFMOlIOccqAc5JQD5SCnHCgHOeVAOcgpB8pB7i/7AFb55iAbVAAAAABJRU5ErkJggg==">
+<meta name="theme-color" content="#2346d8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1c369f" media="(prefers-color-scheme: dark)">
+<link rel="preconnect" href="https://r.jina.ai">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700&family=Frank+Ruhl+Libre:wght@700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#12141b);--ink:light-dark(#15171e,#eef0f6);--soft:light-dark(#555b6b,#a9b0c2);--band:light-dark(#2346d8,#1c369f);--cell:light-dark(#ffffff,#1f232e);--line:light-dark(#15171e,#7d869c);--mark:#ffe14a;--link:light-dark(#2346d8,#9db2ff)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Assistant,Arial,sans-serif;overflow-x:clip;-webkit-text-size-adjust:100%}
+.in{max-width:680px;margin:0 auto;padding-inline:max(16px,env(safe-area-inset-left)) max(16px,env(safe-area-inset-right))}
+h1,h2{font-family:"Frank Ruhl Libre",David,serif;font-weight:700;line-height:1.1;margin:0;text-wrap:balance}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;touch-action:manipulation}
+:focus-visible{outline:3px solid var(--mark);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{background:var(--band);color:#fff;padding:calc(20px + env(safe-area-inset-top)) 0 22px}
+header h1{font-size:34px;margin-bottom:14px}
+form{display:flex;gap:8px}
+.box{position:relative;flex:1}
+#q{width:100%;height:54px;border:0;border-radius:4px;background:#fff;color:#15171e;font-size:19px;font-weight:600;padding:0 14px;padding-inline-end:48px;-webkit-appearance:none;appearance:none}
+#q::placeholder{color:#626979;font-weight:400}
+#q::-webkit-search-cancel-button{display:none}
+#clear{position:absolute;inset-inline-end:2px;top:5px;width:44px;height:44px;border:0;background:none;color:#555b6b;display:grid;place-items:center}
+#go{height:54px;padding:0 20px;border:0;border-radius:4px;background:var(--mark);color:#15171e;font-weight:700;font-size:18px}
+</style>
+<header><div class="in">
+  <h1>תשובה לתשבץ</h1>
+  <form id="f" role="search">
+    <div class="box">
+      <input id="q" type="text" enterkeyhint="search" autocorrect="on" spellcheck="true" maxlength="120" aria-label="ההגדרה מהתשבץ" placeholder="ההגדרה מהתשבץ">
+      <button id="clear" type="button" aria-label="ניקוי" hidden><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M3 3l12 12M15 3L3 15" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button>
+    </div>
+    <button id="go" type="submit">חיפוש</button>
+  </form>
+</div></header>
+
+<style>
+main{padding-block:22px calc(32px + env(safe-area-inset-bottom))}
+#out h2{font-size:27px;overflow-wrap:anywhere}
+.grp{margin-top:18px;container-type:inline-size}
+.num{display:inline-block;background:var(--mark);color:#15171e;font-weight:700;padding:3px 12px;border-radius:3px}
+.word{display:flex;margin-top:10px;padding-inline-start:1px}
+.word b{flex:0 1 44px;aspect-ratio:1;display:grid;place-items:center;border:1.5px solid var(--line);margin-inline-start:-1.5px;background:var(--cell);font:700 min(27px,calc(62cqi / var(--n)))/1 "Frank Ruhl Libre",David,serif}
+.word i{flex:0 0 10px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.note{color:var(--soft);font-size:15px;margin:3px 0 0}
+.sim{margin-top:34px;border-top:1.5px solid var(--line);padding-top:16px}
+.sim h2{font-size:22px!important}
+.sim .grp{margin-top:16px}
+.sim .cl{font-weight:600;margin:0}
+.sim .word b{flex-basis:34px;font-size:min(21px,calc(62cqi / var(--n)))}
+.msg{margin:8px 0 0;max-width:60ch}
+.act{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.act a,.act button{min-height:48px;display:inline-flex;align-items:center;padding:8px 18px;border:1.5px solid var(--link);border-radius:4px;color:var(--link);background:none;font-weight:700;text-decoration:none}
+.list{margin-top:14px;border-top:1.5px solid var(--line)}
+.list button{display:block;width:100%;min-height:52px;padding:10px 2px;border:0;border-bottom:1.5px solid var(--line);background:none;color:var(--link);font-weight:700;text-align:start}
+.ask{font-weight:700;margin:20px 0 -6px}
+.wait.small b{width:26px;height:26px}
+.wait.small{margin-top:8px}
+.wait{display:flex;margin:18px 0 0}
+.wait b{width:44px;height:44px;border:1.5px solid var(--line);margin-inline-start:-1.5px;background:var(--cell);animation:p 1.5s infinite}
+@keyframes p{0%,60%,100%{background:var(--cell)}25%{background:var(--mark)}}
+footer{color:var(--soft);font-size:15px;margin-top:36px}
+footer a{color:var(--link)}
+</style>
+<main><div class="in">
+  <div id="out" aria-live="polite"></div>
+  <footer>התשובות מגיעות מהאתר <a id="src" href="https://www.note.co.il/"><bdi>note.co.il</bdi></a> · גרסה 10</footer>
+</div></main>
+
+<script>
+{
+const $ = id => document.getElementById(id);
+const out = $('out'), q = $('q');
+const SITE = 'https://www.note.co.il/';
+const READER = 'https://r.jina.ai/';   // free public reader: fetches the page and lets this page read it
+const EMPTY = {clue:'', view:'empty'};
+let state = EMPTY, ctl = null;
+const memory = new Map();              // repeat lookups in the same visit are instant
+
+/* ---------- helpers ---------- */
+const el = (tag, props = {}, ...kids) => {
+  const e = Object.assign(document.createElement(tag), props);
+  e.append(...kids.filter(k => k != null));
+  return e;
+};
+// The site's own rule for addresses: punctuation is dropped, spaces and hyphens become underscores
+const slug = s => s.replace(/[\u0591-\u05BD\u05BF-\u05C7]/g, '')
+  .replace(/["'`´׳״“”„‘’()\[\]!?.:;…]/g, '')
+  .replace(/[\s,\-–—־_\/]+/g, '_').replace(/^_+|_+$/g, '');
+const pageOf = clue => SITE + 'solutions/' + encodeURIComponent(slug(clue));
+const letters = s => (s.match(/[\p{L}\p{N}]/gu) || []).length;
+
+/* ---------- reading the site ---------- */
+const sent = [];                       // request times: the reader allows 20 a minute
+let pausedUntil = 0;
+const room = () => {
+  const now = Date.now();
+  while (sent.length && now - sent[0] > 60000) sent.shift();
+  return now < pausedUntil ? 0 : 17 - sent.length;
+};
+const roomIn = () => Math.max(500, pausedUntil - Date.now(), sent.length ? sent[0] + 60200 - Date.now() : 0);
+async function read(url, outer) {
+  if (memory.has(url)) return memory.get(url);
+  const own = new AbortController(), signal = own.signal, stop = () => own.abort();
+  let late = false;
+  const timer = setTimeout(() => { late = true; stop(); }, 30000);
+  if (outer.aborted) stop(); else outer.addEventListener('abort', stop);
+  try { return await fetchPage(url, signal); }
+  catch (e) { throw late ? {code:'slow'} : e; }
+  finally { clearTimeout(timer); outer.removeEventListener('abort', stop); }
+}
+async function fetchPage(url, signal) {
+  const get = headers => { sent.push(Date.now()); return fetch(READER + url, {signal, headers}); };
+  let res;
+  try { res = await get({'X-Return-Format':'html'}); }
+  catch (e) { if (signal.aborted) throw e; res = await get({}); }
+  if (res.status === 429) { pausedUntil = Date.now() + 20000; throw {code:'busy'}; }
+  const text = await res.text();
+  const status = +(text.match(/Target URL returned error (\d+)/) || [])[1] || 0;
+  if ((status && status !== 404) || /your request was blocked/i.test(text)) throw {code:'refused'};
+  if (!res.ok && status !== 404) throw {code:'down'};
+  memory.set(url, text);
+  return text;
+}
+const isHtml = t => /<(html|body|div|p)\b/i.test(t);
+const toDoc = t => new DOMParser().parseFromString(
+  t.replace(/<(script|style|noscript)\b[\s\S]*?<\/\1>/gi, '').replace(/<(br|\/?(?:p|div|li|h\d|tr|td|section|article))\b[^>]*>/gi, '\n$&'), 'text/html');
+const toText = t => isHtml(t) ? toDoc(t).body.textContent
+  : t.replace(/!?\[([^\]]*)\]\([^)]*\)/g, '$1').replace(/[*\\#]/g, '');
+
+// Lines such as "פתרון של 2 מילים, 9 אותיות: קבוצת שילר"
+const findAnswers = raw => [...toText(raw).matchAll(/פתרון של\s+[^:\n]{1,40}:\s*([^\n]+?)(?=\s*פתרון של|\s*\n|\s*$)/g)].map(m => m[1]);
+
+const findSimilar = (raw, clue) => {
+  let found = [];
+  if (isHtml(raw)) {
+    let on = false;
+    for (const n of toDoc(raw).querySelectorAll('h1,h2,h3,h4,a')) {
+      const t = n.textContent.trim();
+      if (n.tagName !== 'A') { if (t.includes('תוצאות חיפוש')) on = true; else if (t.includes('הגדרות אחרונות')) on = false; }
+      else if (on) found.push([t, n.getAttribute('href') || '']);
+    }
+  } else {
+    const part = (raw.split('תוצאות חיפוש').pop() || '').split('הגדרות אחרונות')[0];
+    found = [...part.matchAll(/\[([^\]]+)\]\((\S+?)(?:\s+"[^"]*")?\)/g)].map(m => [m[1].trim(), m[2]]);
+  }
+  const words = s => slug(s).split('_').filter(w => w.length > 1);
+  const mine = words(clue), seen = new Set();
+  return found.filter(([t, u]) => {
+    if (!t || t.includes('המשך קריאה') || !u.startsWith(SITE + 'solution') || seen.has(t)) return false;
+    seen.add(t); return true;
+  }).map(([t, u]) => ({t, u, score:words(t).filter(w => mine.includes(w)).length}))
+    .filter(x => x.score).sort((a, b) => b.score - a.score).slice(0, 8);
+};
+
+/* ---------- typing mistakes ----------
+   Builds likely corrections of what was typed. None is ever shown as is: each is looked up
+   on the site, and only a clue that exists there with an answer is offered. */
+const FINAL = {'כ':'ך','מ':'ם','נ':'ן','פ':'ף','צ':'ץ'}, PLAIN = {'ך':'כ','ם':'מ','ן':'נ','ף':'פ','ץ':'צ'};
+const SOUND = {'א':'עה','ע':'א','ה':'א','ט':'ת','ת':'ט','כ':'קח','ק':'כ','ח':'כ','ס':'ש','ש':'ס','ב':'ו','ו':'ב'};
+const spell = chars => chars.map((c, i) => i === chars.length - 1 ? FINAL[c] || c : c).join('');
+const KEYS = [[125,'קראטוןםפ',117], [67,'שדגכעיחלךף',117], [125,'זסבהנמצתץ',117]];   // iPhone Hebrew keyboard
+const at = {};
+KEYS.forEach(([x, row, step], y) => [...row].forEach((c, i) => at[c] = [x + i * step, y * 150]));
+const near = (a, b) => at[a] && at[b] && Math.abs(at[a][0] - at[b][0]) < 130 && Math.abs(at[a][1] - at[b][1]) < 160;
+const plain = w => [...w].map(c => PLAIN[c] || c).join('');
+
+// Price of the one typing mistake that turns a into b; 0 when they are further apart
+const mistake = (a, b) => {
+  const d = a.length - b.length;
+  let i = 0;
+  while (i < a.length && a[i] === b[i]) i++;
+  if (d === 0) {
+    if (i === a.length) return 0;
+    if (a.slice(i + 1) === b.slice(i + 1)) return (SOUND[a[i]] || '').includes(b[i]) ? 1.4 : near(a[i], b[i]) ? 2 : 3.4;
+    return a[i] === b[i + 1] && a[i + 1] === b[i] && a.slice(i + 2) === b.slice(i + 2) ? 1 : 0;
+  }
+  const [long, short] = d > 0 ? [a, b] : [b, a];
+  if (Math.abs(d) !== 1 || long.slice(i + 1) !== short.slice(i)) return 0;
+  if (long[i] === long[i - 1]) return 1;
+  return /[יו]/.test(long[i]) ? 1.4 : d > 0 && i && near(long[i], long[i - 1]) ? 2 : 2.8;
+};
+
+// 50,000 common Hebrew words with how often each is used.
+// FrequencyWords by Hermit Dave, content under CC BY-SA 4.0: github.com/hermitdave/FrequencyWords
+let wordList = null;
+const dictionary = () => wordList ||= Promise.race([
+  fetch('https://cdn.jsdelivr.net/gh/hermitdave/FrequencyWords@master/content/2018/he/he_50k.txt').then(x => x.ok ? x.text() : ''),
+  new Promise(done => setTimeout(done, 8000, ''))
+]).catch(() => '').then(t => {
+  if (!t) wordList = null;               // not loaded: the simple rules still work, and the next search tries again
+  return new Map([...t.matchAll(/^([א-ת]{2,}) (\d+)/gm)].map(m => [m[1], +m[2]]));
+});
+
+// Every likely correction, best first
+const RARE = 30;
+const fixesOf = (clue, dict) => {
+  const words = slug(clue).split('_'), all = words.join(' '), best = new Map();
+  const put = (text, score) => { if (text !== all && !(best.get(text) >= score)) best.set(text, score); };
+  const parts = clue.split(',').map(x => slug(x).replace(/_/g, ' ')).filter(Boolean);
+  if (parts.length > 1) parts.forEach((x, i) => put(x, 100 - i));                       // each side of a comma
+  if (words.length > 2) {                                                              // without the oddest word
+    const odd = words.map((w, i) => [dict.get(w) || 0, i]).sort((a, b) => a[0] - b[0])[0][1];
+    put(words.filter((_, i) => i !== odd).join(' '), 0);
+  }
+  words.forEach((w, wi) => {
+    if (!/^[א-ת]{2,}$/.test(w)) return;
+    const base = .7 * Math.log(dict.get(w) || RARE);
+    const add = (word, cost, often) => put(words.map((x, i) => i === wi ? word : x).join(' '), Math.log(often) - base - 1.6 * cost);
+    // real words one mistake away, also behind a one-letter prefix
+    for (const pre of w.length > 3 && /^[משהוכלב]/.test(w) ? ['', w[0]] : ['']) {
+      const mine = plain(w.slice(pre.length));
+      if (mine.length > 1) for (const [word, often] of dict) {
+        if (Math.abs(word.length - mine.length) > 1) continue;
+        const cost = mistake(mine, plain(word));
+        if (cost) add(pre + word, cost + (pre ? .3 : 0), often);
+      }
+    }
+    // the most common mistakes, also for names and rare words that are in no list
+    const c = [...plain(w)], last = c.length - 1;
+    const rule = (chars, cost) => { const word = spell(chars); if (chars.length > 1 && !dict.has(word)) add(word, cost, RARE); };
+    c.forEach((x, i) => {
+      if (i < last && x === c[i + 1]) rule(c.filter((_, k) => k !== i), 1);
+      if (i < last && x !== c[i + 1]) rule([...c.slice(0, i), c[i + 1], x, ...c.slice(i + 2)], (/[אהוי]/.test(x + c[i + 1]) ? 1 : 1.3) + (i ? 0 : .3));
+      for (const y of SOUND[x] || '') if ((x !== 'ה' && y !== 'ה') || i === last) rule(c.map((v, k) => k === i ? y : v), 1.4);
+      if (i && i < last && /[וי]/.test(x)) rule(c.filter((_, k) => k !== i), 1.5);
+      if (i && c.length > 2) for (const y of 'יו') if (x !== y && c[i - 1] !== y) rule([...c.slice(0, i), y, ...c.slice(i)], 1.9);
+    });
+  });
+  return [...best].sort((a, b) => b[1] - a[1]).map(x => x[0]).slice(0, 70);
+};
+
+// "טלגרמה (מברק, בלעז)" -> word + note; "הפרדה, פירוד" -> two answers
+const splitAnswers = list => {
+  const seen = new Set(), res = [];
+  for (const line of list) for (const part of line.split(/,(?![^(]*\))/)) {
+    const note = (part.match(/\(([^)]*)\)/) || [])[1] || '';
+    const word = part.replace(/\([^)]*\)/g, ' ').replace(/\s+/g, ' ').trim();
+    const n = letters(word);
+    if (!n || n > 30 || seen.has(word)) continue;
+    seen.add(word); res.push({word, note, n});
+  }
+  return res.sort((a, b) => a.n - b.n);
+};
+
+/* ---------- drawing ---------- */
+const drawWord = ({word, note, n}) => {
+  const row = el('div', {className:'word'});
+  row.style.setProperty('--n', n + 1);
+  row.append(el('span', {className:'sr', textContent:word}));
+  for (const ch of word) {
+    if (/[\p{L}\p{N}]/u.test(ch)) { const b = el('b', {textContent:ch}); b.ariaHidden = 'true'; row.append(b); }
+    else if (/[\s\-־]/.test(ch)) row.append(el('i'));
+  }
+  return [row, note ? el('p', {className:'note', textContent:note}) : null];
+};
+const byLetters = answers => {
+  const groups = new Map();
+  for (const a of answers) groups.set(a.n, [...(groups.get(a.n) || []), a]);
+  return [...groups].map(([n, list]) => el('section', {className:'grp'},
+    el('span', {className:'num', textContent:n === 1 ? 'אות אחת' : `${n} אותיות`}), ...list.flatMap(drawWord)));
+};
+const btn = (text, fn) => el('button', {type:'button', textContent:text, onclick:fn});
+const msg = text => el('p', {className:'msg', textContent:text});
+const ERR = {
+  busy:'היו יותר מדי חיפושים בדקה האחרונה. אפשר לנסות שוב עוד רגע.',
+  refused:'האתר לא מאפשר כרגע לקרוא ממנו את התשובה.',
+  slow:'האתר לא ענה בזמן. אפשר לנסות שוב.',
+  down:'לא הצלחתי להביא את התשובה. כדאי לבדוק את החיבור לאינטרנט ולנסות שוב.'
+};
+
+function render() {
+  const {clue, url, view, answers, similar, fixes, checking, waiting, more, err, back} = state, kids = [];
+  const toList = back && btn('חזרה לאפשרויות', () => {
+    if (!q.value) { q.value = back.clue; sync(); }
+    scrollTo(0, 0); run(back.clue, back.url);          // already in memory, so it shows at once
+  });
+  if (view === 'empty') { out.replaceChildren(); $('src').href = SITE; return; }
+  kids.push(el('h2', {textContent:clue}));
+  if (view === 'loading') kids.push(
+    el('div', {className:'wait'}, ...[0,1,2,3,4].map(i => { const b = el('b'); b.style.animationDelay = i * .15 + 's'; return b; })),
+    msg('מחפש את התשובה'), el('div', {className:'act'}, btn('עצירה', () => { ctl?.abort(); state = EMPTY; render(); })));
+  else if (view === 'error') kids.push(msg(ERR[err]), el('div', {className:'act'}, btn('לנסות שוב', () => run(clue, url, back)), toList));
+  else if (view === 'missing') {
+    const pick = list => el('div', {className:'list'}, ...list.map(x => btn(x.t, () => { scrollTo(0, 0); run(x.t, x.u, {clue, url}); })));
+    kids.push(msg('ההגדרה הזאת לא מופיעה באתר בדיוק כך.'));
+    if (fixes.length) kids.push(el('p', {className:'ask', textContent:fixes.length > 1 ? 'אולי התכוונת לאחת מאלה:' : 'אולי התכוונת ל:'}), pick(fixes));
+    if (similar.length && !checking) kids.push(el('p', {className:'ask', textContent:'הגדרות דומות באתר:'}), pick(similar));
+    if (checking) kids.push(msg(waiting ? 'ממתין רגע וממשיך לבדוק. יש מגבלה של בקשות בדקה.' : 'בודק אפשרויות קרובות'), el('div', {className:'wait small'}, ...[0,1,2,3,4].map(i => { const b = el('b'); b.style.animationDelay = i * .15 + 's'; return b; })));
+    else {
+      if (!fixes.length && !similar.length) kids.push(msg(more ? 'עדיין לא מצאתי הגדרה קרובה.' : 'לא מצאתי באתר הגדרה קרובה. אפשר לתקן את הטקסט למעלה או לכתוב קצר יותר.'));
+      if (more) kids.push(el('div', {className:'act'}, btn('לבדוק עוד אפשרויות', () => run(clue, url, back, true))));
+    }
+  } else {
+    kids.push(...byLetters(splitAnswers(answers)));
+    if (toList) kids.push(el('div', {className:'act'}, toList));
+  }
+  out.replaceChildren(...kids);
+  $('src').href = view === 'loading' || view === 'missing' ? SITE : url || pageOf(clue);
+}
+
+/* ---------- lookup ---------- */
+const plans = new Map();                 // what was already checked for each clue
+const pause = (ms, signal) => new Promise(done => { const t = setTimeout(done, ms); signal.addEventListener('abort', () => { clearTimeout(t); done(); }); });
+async function suggest(clue, mine, set, more) {
+  const plan = plans.get(slug(clue)) || {fixes:[], similar:null, queue:null, left:14};
+  plans.set(slug(clue), plan);
+  if (more) plan.left = 14;
+  let checking = true, waiting = false;
+  const show = () => set({view:'missing', fixes:plan.fixes, checking, waiting, more:!checking && plan.queue.length > 0,
+    similar:(plan.similar || []).filter(x => !plan.fixes.some(f => slug(f.t) === slug(x.t)))});
+  show();
+  const search = plan.similar ? null : read(SITE + '?s=' + encodeURIComponent(slug(clue).replace(/_/g, ' ')), mine.signal)
+    .then(raw => { plan.similar = findSimilar(raw, clue); }).catch(() => {});
+  plan.queue ||= fixesOf(clue, await dictionary());
+  let failed = 0;
+  const worker = async () => {
+    while (plan.queue.length && plan.left > 0 && !mine.signal.aborted) {
+      const t = plan.queue[0], u = pageOf(t);
+      if (!memory.has(u) && room() <= 0) {
+        if (!more) return;                                   // the rest waits for the "check more" button
+        if (!waiting) { waiting = true; show(); }
+        await pause(roomIn(), mine.signal); continue;
+      }
+      if (waiting) { waiting = false; show(); }
+      plan.queue.shift(); plan.left--;
+      try {
+        if (!splitAnswers(findAnswers(await read(u, mine.signal))).length) continue;
+        plan.fixes.push({t, u}); show();                     // added at the end, so nothing moves under the finger
+      } catch (e) {
+        if (mine.signal.aborted || e?.code === 'busy') { plan.queue.unshift(t); plan.left++; }
+        else if (e?.code === 'refused' || ++failed > 3) plan.queue.length = 0;
+      }
+    }
+  };
+  await Promise.all([search, ...[1,2,3,4].map(worker)]);
+  checking = waiting = false; show();
+}
+
+async function run(clue, url = pageOf(clue), back = null, more = false) {
+  ctl?.abort();
+  const mine = ctl = new AbortController();
+  const typed = q.value;
+  const set = s => { if (ctl === mine) { state = {clue, url, back, ...s}; render(); } };
+  if (!memory.has(url)) set({view:'loading'});
+  try {
+    const answers = findAnswers(await read(url, mine.signal));
+    if (splitAnswers(answers).length) {
+      set({view:'result', answers});
+      // Found: empty the box for the next clue, unless something new was typed meanwhile.
+      // Not found or failed: the text stays, so it can be corrected.
+      if (ctl === mine && q.value === typed) { q.value = ''; sync(); }
+    }
+    else await suggest(clue, mine, set, more);
+  } catch (e) {
+    if (!mine.signal.aborted) set({view:'error', err:ERR[e?.code] ? e.code : 'down'});
+  }
+}
+
+/* ---------- events ---------- */
+const sync = () => { $('clear').hidden = !q.value; };
+q.addEventListener('input', sync);
+$('clear').addEventListener('click', () => { q.value = ''; sync(); q.focus(); });
+$('f').addEventListener('submit', e => {
+  e.preventDefault();
+  if (!slug(q.value)) { q.focus(); return; }
+  q.blur();                       // iPhone applies a pending correction when the field closes,
+  setTimeout(() => {              // so the text is read a moment later, already corrected
+    sync(); scrollTo(0, 0); run(q.value.replace(/\s+/g, ' ').trim());
+  }, 80);
+});
+addEventListener('pageshow', sync);
+render();
+}
+</script>
+</body>
+</html>
